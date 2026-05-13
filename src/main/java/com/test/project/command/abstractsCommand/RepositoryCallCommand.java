@@ -16,7 +16,8 @@ public abstract class RepositoryCallCommand extends CommandAbstract {
 
     public int getProductId(){
         System.out.println("Write an id of the product: ");
-        System.out.println("Available products: " + repository.getAllProducts());
+        System.out.println("Available products: ");
+        repository.printProducts();
 
         return sc.nextInt();
     }

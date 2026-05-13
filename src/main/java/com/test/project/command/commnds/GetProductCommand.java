@@ -3,7 +3,6 @@ package com.test.project.command.commnds;
 import com.test.project.command.abstractsCommand.CommandAbstract;
 import com.test.project.command.commandEnum.CommandEnum;
 import com.test.project.entity.Cart;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 /**
@@ -12,12 +11,10 @@ import org.springframework.stereotype.Component;
  */
 
 @Component
-@RequiredArgsConstructor
 public class GetProductCommand extends CommandAbstract {
-    private final Cart cart;
 
     @Override
-    public void execute() {
+    public void execute(Cart cart) {
         System.out.println("Cart products: " + cart.getProducts());
     }
 

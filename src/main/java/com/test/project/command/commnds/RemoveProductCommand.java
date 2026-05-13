@@ -15,15 +15,13 @@ import java.util.NoSuchElementException;
 
 @Component
 public class RemoveProductCommand extends RepositoryCallCommand {
-    private final Cart cart;
 
-    public RemoveProductCommand(ProductRepository repository, Cart cart) {
+    public RemoveProductCommand(ProductRepository repository) {
         super(repository);
-        this.cart = cart;
     }
 
     @Override
-    public void execute() {
+    public void execute(Cart cart) {
         int id = getProductId();
 
         try{

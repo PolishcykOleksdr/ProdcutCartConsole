@@ -27,17 +27,25 @@ public class ProductRepository {
     }
 
     private void loadProducts(){
-        // TODO: add unique id to each product
         products = mapper.readValue(jsonDataFile, new TypeReference<>(){});
+
+        for (Product product : products) {
+            product.setId(counter++);
+        }
     }
 
-    public void addProduct(String name, double price){
-        Product product = new Product(counter++, name, price);
+    public Product createProduct(Product product) {
+        product.setId(counter++);
         products.add(product);
+        return product;
     }
 
     public List<Product> getAllProducts(){
         return products;
+    }
+
+    public void printProducts(){
+        products.forEach(System.out::println);
     }
 
     public Product getProductById(int id){

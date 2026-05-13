@@ -2,6 +2,7 @@ package com.test.project.service;
 
 import com.test.project.command.abstractsCommand.CommandAbstract;
 import com.test.project.command.commandEnum.CommandEnum;
+import com.test.project.entity.Cart;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -26,15 +27,7 @@ public class CommandService {
                 ));
     }
 
-    public void executeCommand(CommandEnum commandEnum){
-        commands.get(commandEnum).execute();
-    }
-
-    public String getCommandDescriptions(){
-        return commands
-                .keySet()
-                .stream()
-                .map(CommandEnum::getDescription)
-                .collect(Collectors.joining());
+    public void executeCommand(CommandEnum commandEnum, Cart cart){
+        commands.get(commandEnum).execute(cart);
     }
 }

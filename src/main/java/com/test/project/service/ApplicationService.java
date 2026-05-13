@@ -1,6 +1,8 @@
 package com.test.project.service;
 
 import com.test.project.command.commandEnum.CommandEnum;
+import com.test.project.entity.Cart;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -13,11 +15,13 @@ import java.util.*;
 @Service
 public class ApplicationService {
     private final CommandService commandService;
+    private final ObjectProvider<Cart> cartProvider;
     private final Scanner sc = new Scanner(System.in);
     private final Map<Integer, String> commandList = new HashMap<>();
 
-    public ApplicationService(CommandService commandService) {
+    public ApplicationService(CommandService commandService, ObjectProvider<Cart> cartProvider) {
         this.commandService = commandService;
+        this.cartProvider = cartProvider;
         initCommands();
     }
 
@@ -28,6 +32,7 @@ public class ApplicationService {
     }
 
     public void startApplication(){
+        Cart cart = cartProvider.getObject();
         System.out.println("Hello user!");
         while (true){
             System.out.println("Please pick one of the commands: ");
@@ -44,7 +49,7 @@ public class ApplicationService {
                         )
                         .findFirst()
                         .orElseThrow();
-                commandService.executeCommand(commandEnum);
+                commandService.executeCommand(commandEnum, cart);
             }
             catch (NoSuchElementException e){
                 System.out.println("Cannot find a command - " + e.getMessage());
